@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pi Birthday Checker</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32x32.png') }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon-16x16.png') }}">
+<link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+  <h1>🔢 Pi Birthday Checker</h1>
+  <form id="piForm">
+    <input 
+      type="text" 
+      name="birthday" 
+      id="birthday" 
+      placeholder="Enter your birthday (mmddyy)" 
+      required
+    >
+    <button type="submit">Check</button>
+  </form>
+
+  <p id="result" class="message"></p>
+</div>
+
+  <!-- ====================== Pi Videos Section ====================== -->
+<section class="videos" id="videos">
+  <h2 class="section-title">Explore the Magic of π</h2>
+  <p class="section-subtitle">Watch how π connects mathematics, art, and infinite beauty.</p>
+
+  <div class="video-container">
+
+    <!-- 🎬 YouTube Iframe -->
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube.com/embed/VEJWE6cpqw0?si=Lv-LJ3jZ-PhH6-9S"
+        title="Pi: The Most Mysterious Number in Math"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <!-- 🎥 Local Video -->
+    <div class="video-wrapper">
+      <video controls>
+        <source src="{{ url_for('static', filename='videos/pi_real_life.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+  </div>
+</section>
+
+
+
+  <!-- 🧑‍🤝‍🧑 Team Section -->
+  <section class="team">
+    <h2>👩‍🏫 Our Team</h2>
+    <div class="team-container">
+      <div class="member">
+        <img src="{{ url_for('static', filename='ikhlas.jpg') }}" alt="Ikhlas">
+        <h3>Ikhlas N</h3>
+        <p>5th Semester, BSc Mathematics</p>
+      </div>
+      <div class="member">
+        <img src="{{ url_for('static', filename='partner1.jpg') }}" alt="Team Member">
+        <h3>Rohit K</h3>
+        <p>5th Semester, BSc Mathematics</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💬 About Section -->
+  <section class="about">
+    <h2>💡 About This Project</h2>
+    <p>
+      This website checks if your birthday appears within the first million digits of π (Pi)! 
+      Designed and developed as a fun mathematical exploration by <b>Ikhlas and team</b>, with guidance and help from <b>Rohit</b>.
+    </p>
+  </section>
+
+  <footer>© 2025 Team Infinity | Created with 💙 by Ikhlas & Rohit</footer>
+
+   <!-- Background Music -->
+    <audio id="bgMusic" loop>
+      <source src="{{ url_for('static', filename='music.mp3') }}" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <div id="music-toggle">
+      🎵
+    </div>
+
+    <canvas id="piBackground"></canvas>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+    
+</body>
+</html>
